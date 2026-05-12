@@ -1,0 +1,421 @@
+{
+  "info": {
+    "name": "Jobify API",
+    "description": "Jobify — Ish Topish Platformasi API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000/api/v1"},
+    {"key": "access_token", "value": ""},
+    {"key": "refresh_token", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (Candidate)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"candidate@test.com\", \"password\": \"test1234\", \"full_name\": \"Ali Valiyev\", \"role\": \"candidate\"}"
+            }
+          }
+        },
+        {
+          "name": "Register (HR)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"hr@company.com\", \"password\": \"test1234\", \"full_name\": \"HR Manager\", \"role\": \"hr\"}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var res = pm.response.json();",
+                  "pm.collectionVariables.set('access_token', res.access_token);",
+                  "pm.collectionVariables.set('refresh_token', res.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"candidate@test.com\", \"password\": \"test1234\"}"
+            }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/me",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/refresh",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refresh_token\": \"{{refresh_token}}\"}"
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/change-password",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"old_password\": \"test1234\", \"new_password\": \"newpass123\"}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/logout",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refresh_token\": \"{{refresh_token}}\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get Candidate Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/profile/candidate",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Update Candidate Profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/profile/candidate",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"phone\": \"+998901234567\", \"bio\": \"Python developer\", \"skills\": \"Python, FastAPI, Django\", \"linkedin_url\": \"https://linkedin.com/in/test\"}"
+            }
+          }
+        },
+        {
+          "name": "Get Company Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/profile/company",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Update Company Profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/profile/company",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"company_name\": \"Tech Company\", \"description\": \"IT kompaniya\", \"industry\": \"Technology\", \"location\": \"Toshkent\", \"website\": \"https://techcompany.uz\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resume",
+      "item": [
+        {
+          "name": "Create Resume",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/resumes/",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Python Developer Resume\", \"summary\": \"3 yillik tajribali Python dasturchisi\", \"skills\": \"Python, FastAPI, Django, PostgreSQL\", \"experience\": \"3 yil backend development\", \"education\": \"TATU, Kompyuter ilmlari\", \"is_default\": true}"
+            }
+          }
+        },
+        {
+          "name": "List Resumes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/resumes/",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Upload PDF Resume",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/resumes/1/upload-pdf",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{"key": "file", "type": "file", "src": "resume.pdf"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vacancy",
+      "item": [
+        {
+          "name": "List Vacancies (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/vacancies/?page=1&size=10",
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "size", "value": "10"},
+                {"key": "search", "value": "", "disabled": true},
+                {"key": "location", "value": "", "disabled": true},
+                {"key": "employment_type", "value": "remote", "disabled": true},
+                {"key": "salary_min", "value": "5000000", "disabled": true}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Vacancy (HR)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/vacancies/",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Python Backend Developer\", \"description\": \"FastAPI va PostgreSQL bilan ishlash tajribasi\", \"requirements\": \"3+ yil Python tajribasi\", \"location\": \"Toshkent\", \"salary_min\": 5000000, \"salary_max\": 15000000, \"currency\": \"UZS\", \"employment_type\": \"full_time\", \"experience_level\": \"middle\", \"skills_required\": \"Python, FastAPI, PostgreSQL\"}"
+            }
+          }
+        },
+        {
+          "name": "Get Vacancy",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/vacancies/1"
+          }
+        },
+        {
+          "name": "My Vacancies (HR)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/vacancies/my",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Search Vacancies",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/vacancies/?search=python&employment_type=remote&page=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apply",
+      "item": [
+        {
+          "name": "Apply to Vacancy",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/apply/1",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"resume_id\": 1, \"cover_letter\": \"Men ushbu vakansiya uchun ideal nomzodman...\"}"
+            }
+          }
+        },
+        {
+          "name": "My Applications",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/apply/my",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Vacancy Applications (HR)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/apply/vacancy/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Update Apply Status (HR)",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/apply/1/status",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"interview\", \"hr_note\": \"Juda yaxshi nomzod, intervyuga taklif\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "List Favorites",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/favorites/",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Add Favorite",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/favorites/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Remove Favorite",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/favorites/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notifications/",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Unread Only",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notifications/?unread_only=true",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Mark All Read",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/notifications/read-all",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/users",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/stats",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}]
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/admin/users/1",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"is_active\": true, \"is_verified\": true}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/health"
+          }
+        }
+      ]
+    }
+  ]
+}
